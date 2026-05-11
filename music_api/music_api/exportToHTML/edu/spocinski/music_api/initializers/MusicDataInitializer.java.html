@@ -1,0 +1,119 @@
+<html>
+<head>
+<title>MusicDataInitializer.java</title>
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<style type="text/css">
+.s0 { color: #cf8e6d;}
+.s1 { color: #bcbec4;}
+.s2 { color: #bcbec4;}
+.s3 { color: #2aacb8;}
+.s4 { color: #6aab73;}
+.s5 { color: #7a7e85;}
+</style>
+</head>
+<body bgcolor="#1e1f22">
+<table CELLSPACING=0 CELLPADDING=5 COLS=1 WIDTH="100%" BGCOLOR="#606060" >
+<tr><td><center>
+<font face="Arial, Helvetica" color="#000000">
+MusicDataInitializer.java</font>
+</center></td></tr></table>
+<pre><span class="s0">package </span><span class="s1">edu</span><span class="s2">.</span><span class="s1">spocinski</span><span class="s2">.</span><span class="s1">music_api</span><span class="s2">.</span><span class="s1">initializers</span><span class="s2">;</span>
+
+
+<span class="s0">import </span><span class="s1">edu</span><span class="s2">.</span><span class="s1">spocinski</span><span class="s2">.</span><span class="s1">music_api</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">Album</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">edu</span><span class="s2">.</span><span class="s1">spocinski</span><span class="s2">.</span><span class="s1">music_api</span><span class="s2">.</span><span class="s1">entities</span><span class="s2">.</span><span class="s1">Artist</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">edu</span><span class="s2">.</span><span class="s1">spocinski</span><span class="s2">.</span><span class="s1">music_api</span><span class="s2">.</span><span class="s1">repos</span><span class="s2">.</span><span class="s1">AlbumRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">edu</span><span class="s2">.</span><span class="s1">spocinski</span><span class="s2">.</span><span class="s1">music_api</span><span class="s2">.</span><span class="s1">repos</span><span class="s2">.</span><span class="s1">ArtistRepository</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">jakarta</span><span class="s2">.</span><span class="s1">annotation</span><span class="s2">.</span><span class="s1">PostConstruct</span><span class="s2">;</span>
+<span class="s0">import </span><span class="s1">org</span><span class="s2">.</span><span class="s1">springframework</span><span class="s2">.</span><span class="s1">stereotype</span><span class="s2">.</span><span class="s1">Component</span><span class="s2">;</span>
+
+<span class="s0">import </span><span class="s1">java</span><span class="s2">.</span><span class="s1">util</span><span class="s2">.</span><span class="s1">Arrays</span><span class="s2">;</span>
+
+<span class="s1">@Component</span>
+<span class="s0">public class </span><span class="s1">MusicDataInitializer </span><span class="s2">{</span>
+    <span class="s0">private final </span><span class="s1">ArtistRepository artistRepository</span><span class="s2">;</span>
+    <span class="s0">private final </span><span class="s1">AlbumRepository albumRepository</span><span class="s2">;</span>
+    <span class="s0">public </span><span class="s1">MusicDataInitializer</span><span class="s2">(</span><span class="s1">ArtistRepository artistRepository</span><span class="s2">, </span><span class="s1">AlbumRepository albumRepository</span><span class="s2">)</span>
+    <span class="s2">{</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">artistRepository </span><span class="s2">= </span><span class="s1">artistRepository</span><span class="s2">;</span>
+        <span class="s0">this</span><span class="s2">.</span><span class="s1">albumRepository </span><span class="s2">= </span><span class="s1">albumRepository</span><span class="s2">;</span>
+    <span class="s2">}</span>
+    <span class="s1">@PostConstruct</span>
+    <span class="s0">public void </span><span class="s1">init</span><span class="s2">() {</span>
+        <span class="s0">if </span><span class="s2">(</span><span class="s1">artistRepository</span><span class="s2">.</span><span class="s1">count</span><span class="s2">() != </span><span class="s3">0 </span><span class="s2">|| </span><span class="s1">albumRepository</span><span class="s2">.</span><span class="s1">count</span><span class="s2">() != </span><span class="s3">0</span><span class="s2">) {</span>
+            <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Data already present - not executing initalizer&quot;</span><span class="s2">);</span>
+            <span class="s0">return</span><span class="s2">;</span>
+        <span class="s2">}</span>
+        <span class="s1">System</span><span class="s2">.</span><span class="s1">out</span><span class="s2">.</span><span class="s1">println</span><span class="s2">(</span><span class="s4">&quot;Initializing test data&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist taylor </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Taylor Swift&quot;</span><span class="s2">, </span><span class="s4">&quot;Pop&quot;</span><span class="s2">, </span><span class="s4">&quot;Reading, PA&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist kendrick </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Kendrick Lamar&quot;</span><span class="s2">, </span><span class="s4">&quot;Hip-Hop&quot;</span><span class="s2">, </span><span class="s4">&quot;Compton, CA&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist coldplay </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Coldplay&quot;</span><span class="s2">, </span><span class="s4">&quot;Alternative Rock&quot;</span><span class="s2">, </span><span class="s4">&quot;London, UK&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist adele </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Adele&quot;</span><span class="s2">, </span><span class="s4">&quot;Soul/Pop&quot;</span><span class="s2">, </span><span class="s4">&quot;Tottenham, London&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist drake </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Drake&quot;</span><span class="s2">, </span><span class="s4">&quot;Hip-Hop&quot;</span><span class="s2">, </span><span class="s4">&quot;Toronto, Canada&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist beyonce </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Beyoncé&quot;</span><span class="s2">, </span><span class="s4">&quot;R&amp;B/Pop&quot;</span><span class="s2">, </span><span class="s4">&quot;Houston, TX&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist vnv </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;VNV Nation&quot;</span><span class="s2">, </span><span class="s4">&quot;Electronic/Industrial&quot;</span><span class="s2">, </span><span class="s4">&quot;London/Dublin&quot;</span><span class="s2">);</span>
+        <span class="s1">Artist rammstein </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Artist</span><span class="s2">(</span><span class="s4">&quot;Rammstein&quot;</span><span class="s2">, </span><span class="s4">&quot;Industrial Metal&quot;</span><span class="s2">, </span><span class="s4">&quot;Berlin, Germany&quot;</span><span class="s2">);</span>
+        <span class="s1">Album album1 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;1989&quot;</span><span class="s2">, </span><span class="s3">2014</span><span class="s2">, </span><span class="s3">13</span><span class="s2">); </span><span class="s5">// Taylor Swift</span>
+        <span class="s1">Album album2 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Folklore&quot;</span><span class="s2">, </span><span class="s3">2020</span><span class="s2">, </span><span class="s3">16</span><span class="s2">);</span>
+        <span class="s1">Album album3 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Midnights&quot;</span><span class="s2">, </span><span class="s3">2022</span><span class="s2">, </span><span class="s3">13</span><span class="s2">);</span>
+        <span class="s1">Album album4 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Good Kid, M.A.A.D City&quot;</span><span class="s2">, </span><span class="s3">2012</span><span class="s2">, </span><span class="s3">12</span><span class="s2">); </span><span class="s5">// Kendrick Lamar</span>
+        <span class="s1">Album album5 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;To Pimp a Butterfly&quot;</span><span class="s2">, </span><span class="s3">2015</span><span class="s2">, </span><span class="s3">16</span><span class="s2">);</span>
+        <span class="s1">Album album6 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;DAMN.&quot;</span><span class="s2">, </span><span class="s3">2017</span><span class="s2">, </span><span class="s3">14</span><span class="s2">);</span>
+        <span class="s1">Album album7 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Parachutes&quot;</span><span class="s2">, </span><span class="s3">2000</span><span class="s2">, </span><span class="s3">10</span><span class="s2">); </span><span class="s5">// Coldplay</span>
+        <span class="s1">Album album8 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;A Rush of Blood to the Head&quot;</span><span class="s2">, </span><span class="s3">2002</span><span class="s2">, </span><span class="s3">11</span><span class="s2">);</span>
+        <span class="s1">Album album9 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;A Head Full of Dreams&quot;</span><span class="s2">, </span><span class="s3">2015</span><span class="s2">, </span><span class="s3">11</span><span class="s2">);</span>
+        <span class="s1">Album album10 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;19&quot;</span><span class="s2">, </span><span class="s3">2008</span><span class="s2">, </span><span class="s3">12</span><span class="s2">); </span><span class="s5">// Adele</span>
+        <span class="s1">Album album11 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;21&quot;</span><span class="s2">, </span><span class="s3">2011</span><span class="s2">, </span><span class="s3">11</span><span class="s2">);</span>
+        <span class="s1">Album album12 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;30&quot;</span><span class="s2">, </span><span class="s3">2021</span><span class="s2">, </span><span class="s3">12</span><span class="s2">);</span>
+        <span class="s1">Album album13 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Take Care&quot;</span><span class="s2">, </span><span class="s3">2011</span><span class="s2">, </span><span class="s3">17</span><span class="s2">); </span><span class="s5">// Drake</span>
+        <span class="s1">Album album14 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Nothing Was the Same&quot;</span><span class="s2">, </span><span class="s3">2013</span><span class="s2">, </span><span class="s3">13</span><span class="s2">);</span>
+        <span class="s1">Album album15 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Scorpion&quot;</span><span class="s2">, </span><span class="s3">2018</span><span class="s2">, </span><span class="s3">25</span><span class="s2">);</span>
+        <span class="s1">Album album16 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Dangerously in Love&quot;</span><span class="s2">, </span><span class="s3">2003</span><span class="s2">, </span><span class="s3">15</span><span class="s2">); </span><span class="s5">// Beyoncé</span>
+        <span class="s1">Album album17 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Lemonade&quot;</span><span class="s2">, </span><span class="s3">2016</span><span class="s2">, </span><span class="s3">12</span><span class="s2">);</span>
+        <span class="s1">Album album18 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Renaissance&quot;</span><span class="s2">, </span><span class="s3">2022</span><span class="s2">, </span><span class="s3">16</span><span class="s2">);</span>
+        <span class="s1">Album album19 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Empires&quot;</span><span class="s2">, </span><span class="s3">1999</span><span class="s2">, </span><span class="s3">10</span><span class="s2">); </span><span class="s5">// VNV Nation</span>
+        <span class="s1">Album album20 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Futureperfect&quot;</span><span class="s2">, </span><span class="s3">2002</span><span class="s2">, </span><span class="s3">11</span><span class="s2">);</span>
+        <span class="s1">Album album21 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Of Faith, Power and Glory&quot;</span><span class="s2">, </span><span class="s3">2009</span><span class="s2">, </span><span class="s3">9</span><span class="s2">);</span>
+
+
+
+        <span class="s1">Album album22 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Sehnsucht&quot;</span><span class="s2">, </span><span class="s3">1997</span><span class="s2">, </span><span class="s3">11</span><span class="s2">); </span><span class="s5">// Rammstein</span>
+        <span class="s1">Album album23 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Mutter&quot;</span><span class="s2">, </span><span class="s3">2001</span><span class="s2">, </span><span class="s3">11</span><span class="s2">);</span>
+        <span class="s1">Album album24 </span><span class="s2">= </span><span class="s0">new </span><span class="s1">Album</span><span class="s2">(</span><span class="s4">&quot;Zeit&quot;</span><span class="s2">, </span><span class="s3">2022</span><span class="s2">, </span><span class="s3">11</span><span class="s2">);</span>
+<span class="s5">// Add albums to the artists</span>
+        <span class="s1">taylor</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album1</span><span class="s2">);</span>
+        <span class="s1">taylor</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album2</span><span class="s2">);</span>
+        <span class="s1">taylor</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album3</span><span class="s2">);</span>
+        <span class="s1">kendrick</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album4</span><span class="s2">);</span>
+        <span class="s1">kendrick</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album5</span><span class="s2">);</span>
+        <span class="s1">kendrick</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album6</span><span class="s2">);</span>
+        <span class="s1">coldplay</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album7</span><span class="s2">);</span>
+        <span class="s1">coldplay</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album8</span><span class="s2">);</span>
+        <span class="s1">coldplay</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album9</span><span class="s2">);</span>
+        <span class="s1">adele</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album10</span><span class="s2">);</span>
+        <span class="s1">adele</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album11</span><span class="s2">);</span>
+        <span class="s1">adele</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album12</span><span class="s2">);</span>
+        <span class="s1">drake</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album13</span><span class="s2">);</span>
+        <span class="s1">drake</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album14</span><span class="s2">);</span>
+        <span class="s1">drake</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album15</span><span class="s2">);</span>
+        <span class="s1">beyonce</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album16</span><span class="s2">);</span>
+        <span class="s1">beyonce</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album17</span><span class="s2">);</span>
+        <span class="s1">beyonce</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album18</span><span class="s2">);</span>
+        <span class="s1">vnv</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album19</span><span class="s2">);</span>
+        <span class="s1">vnv</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album20</span><span class="s2">);</span>
+        <span class="s1">vnv</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album21</span><span class="s2">);</span>
+        <span class="s1">rammstein</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album22</span><span class="s2">);</span>
+        <span class="s1">rammstein</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album23</span><span class="s2">);</span>
+        <span class="s1">rammstein</span><span class="s2">.</span><span class="s1">addAlbum</span><span class="s2">(</span><span class="s1">album24</span><span class="s2">);</span>
+
+
+<span class="s5">// Save artists (cascade saves albums)</span>
+        <span class="s1">artistRepository</span><span class="s2">.</span><span class="s1">saveAll</span><span class="s2">(</span>
+                <span class="s1">Arrays</span><span class="s2">.</span><span class="s1">asList</span><span class="s2">(</span>
+                        <span class="s1">taylor</span><span class="s2">, </span><span class="s1">kendrick</span><span class="s2">, </span><span class="s1">coldplay</span><span class="s2">,</span>
+                        <span class="s1">adele</span><span class="s2">, </span><span class="s1">drake</span><span class="s2">, </span><span class="s1">beyonce</span><span class="s2">,</span>
+                        <span class="s1">vnv</span><span class="s2">, </span><span class="s1">rammstein</span><span class="s2">));</span>
+    <span class="s2">}</span>
+<span class="s2">}</span></pre>
+</body>
+</html>
